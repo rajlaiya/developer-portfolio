@@ -41,7 +41,7 @@ export default function About() {
 
   // Exact portfolio text - untouched
   const topHeading =
-    "AI Full Stack / MERN Stack Developer with 2.5+ years of experience building actual production web applications.";
+    "Full Stack / MERN Stack Developer with 2.5+ years of experience building actual production web applications.";
 
   const bodyText =
     "I love creating seamless user experiences and robust backend systems. My goal is to deliver high-quality, maintainable code and collaborate with ambitious teams to bring ideas to life with speed and precision.";

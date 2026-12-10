@@ -13,6 +13,8 @@ interface ProjectItem {
   highlights?: { label: string; text: string }[];
   tags: string[];
   image: string;
+  // Optional size/position tweak for the md+ image stage, for screenshots whose framing sits off-centre
+  imageClassName?: string;
   liveUrl: string;
 }
 
@@ -38,17 +40,6 @@ const PROJECTS: ProjectItem[] = [
     tags: ["Next.js", "Creative Dev", "Interaction Design", "Tailwind CSS"],
     image: "/projects/zoya_portfolio.png",
     liveUrl: "https://zoya-creative-portfolio.netlify.app/",
-  },
-  {
-    id: "kronosone",
-    title: "KRÖNOS ONE",
-    category: "Luxury E-Commerce",
-    tagline: "Timeless Design, Crafted Different",
-    description:
-      "A high-precision luxury horology e-commerce web platform featuring dynamic product storytelling, interactive timepiece showcases, and a streamlined shopping experience.",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "E-Commerce"],
-    image: "/projects/kronosone.png",
-    liveUrl: "https://kronos-one.vercel.app/",
   },
   {
     id: "honey",
@@ -91,9 +82,33 @@ const PROJECTS: ProjectItem[] = [
         text: "430+ unit, integration and Playwright tests.",
       },
     ],
-    tags: ["Multi-tenant SaaS", "Headless Chromium", "AES-256-GCM", "Playwright"],
+    tags: ["Multi-tenant SaaS", "Headless Chromium", "AES-256-GCM"],
     image: "/projects/networklead_crm.png",
+    // The highlight list makes the details column taller than the image, which then sits low beside it
+    imageClassName: "scale-[0.9] lg:-translate-y-14",
     liveUrl: "https://networkleads.vercel.app/",
+  },
+  {
+    id: "cup2eat",
+    title: "CUP2EAT",
+    category: "Food Startup · Edible Cups",
+    tagline: "A Cup for Every Occasion: Sip It, Then Eat It",
+    description:
+      "Brand and ordering site for an Indian edible-cup startup, with flavour showcases, a bag that confirms orders over WhatsApp, and bulk enquiries for cafés, hotels, events and caterers.",
+    tags: ["JavaScript", "GSAP", "Locomotive Scroll", "WhatsApp Ordering"],
+    image: "/projects/CUP2EAT.png",
+    liveUrl: "https://cup2eatcodewithrl.vercel.app/",
+  },
+  {
+    id: "daactarni",
+    title: "Daactarni",
+    category: "Consultation Landing Page",
+    tagline: "Pain-Free Again in 12 Weeks with the REBUILD™ System",
+    description:
+      "Conversion-focused landing page for a clinical physiotherapist and wellness coach, built around strategy-call booking, client results, reviews and certificates, with a light and dark theme.",
+    tags: ["JavaScript", "GSAP", "Locomotive Scroll", "Lead Generation"],
+    image: "/projects/Daactarni.png",
+    liveUrl: "https://consult-daactarnibycode-with-rl.netlify.app/",
   },
 ];
 
@@ -428,7 +443,9 @@ export default function Projects() {
                       }`}
                     >
                       {/* Hover to scaling container without box borders */}
-                      <div className="group relative w-full h-full flex items-center justify-center">
+                      <div
+                        className={`group relative w-full h-full flex items-center justify-center ${project.imageClassName ?? ""}`}
+                      >
                         <Image
                           src={project.image}
                           alt={project.title}
